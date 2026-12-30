@@ -42,7 +42,7 @@ const DAMAGE_PER_SECOND = 40;  // dégâts par seconde de contact, par défaut (
 
 const GHOST_MAX_HP = MAX_HEALTH * 3; // 3x notre vie : il faut s'acharner pour en tuer un
 const FIRE_RATE = 10;          // tirs par seconde en tenant le clic
-const BULLET_DAMAGE = 1;       // dégâts par balle (10 tirs/s * 1 * 30s = 300 = GHOST_MAX_HP : ~30s de tir précis minimum pour tuer)
+const BULLET_DAMAGE = 5;       // dégâts par balle (10 tirs/s * 5 * 6s = 300 = GHOST_MAX_HP : ~6s de tir précis pour tuer)
 const GUN_RANGE = 30;          // portée du tir (unités monde)
 
 /* =========================================================
@@ -83,6 +83,25 @@ function generateMaze(size) {
   }
 
   carve(1, 1);
+
+  // Le tracé ci-dessus ne fait aucune boucle (un seul chemin entre deux
+  // points). On ouvre donc un mur à chaque cul-de-sac : on peut toujours
+  // contourner un fantôme au lieu de se retrouver coincé, façon Pac-Man.
+  const sides = [[0, 1], [0, -1], [1, 0], [-1, 0]];
+  for (let r = 1; r < size - 1; r += 2) {
+    for (let c = 1; c < size - 1; c += 2) {
+      const closed = sides.filter(([dr, dc]) => grid[r + dr][c + dc] === "#");
+      if (closed.length < 3) continue; // pas un cul-de-sac
+      const openable = closed.filter(([dr, dc]) => {
+        const nr = r + dr * 2;
+        const nc = c + dc * 2;
+        return nr > 0 && nr < size - 1 && nc > 0 && nc < size - 1;
+      });
+      const [dr, dc] = openable[Math.floor(rng() * openable.length)];
+      grid[r + dr][c + dc] = ".";
+    }
+  }
+
   return grid.map((row) => row.join(""));
 }
 
@@ -702,7 +721,7 @@ function stopFiring() {
 }
 
 document.addEventListener("mousedown", (e) => {
-  if (!controls.isLocked) return;
+  if (!controls.isLocked || dialogActive) return;
   if (e.button === 0) startFiring();
   else if (e.button === 2) throwGrenade();
 });
@@ -2022,6 +2041,7 @@ function startDialog(lines, callback) {
   dialogLines = lines.slice();
   dialogCallback = callback;
   dialogActive = true;
+  stopFiring(); // sinon le bruit de mitraillette continue pendant le dialogue
   advanceDialog();
 }
 

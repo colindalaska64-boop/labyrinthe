@@ -7,10 +7,10 @@
       "image": "phpUtdtxb_1-modifie-modifie-1.png",
       "name": "ze",
       "behavior": "chase",
-      "speed": 6,
+      "speed": 7,
       "scale": 2,
       "detectRadius": 5,
-      "damage": 210,
+      "damage": 100,
       "sounds": [
         "macron-explosion.mp3",
         "macron_projet_final.mp3"
@@ -25,10 +25,10 @@
         "zemmour-tousse.mp3"
       ],
       "behavior": "chase",
-      "speed": 4,
+      "speed": 5,
       "scale": 2.5,
       "detectRadius": 8,
-      "damage": 160
+      "damage": 80
     },
     {
       "id": "d108e537-34e1-4177-8e8a-a217afa53f13",
@@ -38,10 +38,10 @@
         "we-are-charlie-kirk-loud-as-fuuu.mp3"
       ],
       "behavior": "erratic",
-      "speed": 5,
+      "speed": 6,
       "scale": 2.6,
       "detectRadius": 8,
-      "damage": 200,
+      "damage": 90,
       "volume": 0.15
     },
     {
@@ -52,7 +52,7 @@
         "MissJirachi_Coucou-decoupe.wav"
       ],
       "behavior": "sentinel",
-      "speed": 6.5,
+      "speed": 7.2,
       "scale": 2,
       "detectRadius": 13,
       "damage": 10000,
@@ -66,10 +66,10 @@
         "hallway-ambiance-extended-five-nights-at-freddys-2-music.mp3"
       ],
       "behavior": "teleporter",
-      "speed": 5.9,
+      "speed": 6.6,
       "scale": 3.4,
       "detectRadius": 10,
-      "damage": 100,
+      "damage": 65,
       "volume": 1
     },
     {
@@ -80,10 +80,10 @@
         "nyan-cat_1.mp3"
       ],
       "behavior": "chase",
-      "speed": 8.1,
+      "speed": 9,
       "scale": 2,
       "detectRadius": 29,
-      "damage": 30,
+      "damage": 45,
       "volume": 1,
       "hp": 100
     }
